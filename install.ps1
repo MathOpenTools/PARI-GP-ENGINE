@@ -8,7 +8,7 @@
     extension with `quarto add`. The extension can also be installed directly,
     without cloning this repository:
 
-        quarto add oeistools/PARI-GP-ENGINE
+        quarto add MathOpenTools/PARI-GP-ENGINE
 
 .PARAMETER Check
     Only report what is present and what is missing; install nothing.
@@ -33,7 +33,7 @@ param(
     [string]$Gp = 'gp'
 )
 
-$Repo      = 'oeistools/PARI-GP-ENGINE'
+$Repo      = 'MathOpenTools/PARI-GP-ENGINE'
 $QuartoMin = [version]'1.9.0'
 $script:Missing = 0
 

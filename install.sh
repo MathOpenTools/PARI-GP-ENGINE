@@ -10,10 +10,10 @@
 # The extension can also be installed directly, without cloning this
 # repo:
 #
-#   quarto add oeistools/PARI-GP-ENGINE
+#   quarto add MathOpenTools/PARI-GP-ENGINE
 set -uo pipefail
 
-REPO="oeistools/PARI-GP-ENGINE"
+REPO="MathOpenTools/PARI-GP-ENGINE"
 QUARTO_MIN="1.9.0"
 
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }

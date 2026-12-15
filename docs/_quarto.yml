@@ -6,8 +6,8 @@ project:
 website:
   title: "PARI-GP-ENGINE"
   description: "Run PARI/GP inside Quarto documents"
-  site-url: "https://oeistools.github.io/PARI-GP-ENGINE/"
-  repo-url: "https://github.com/oeistools/PARI-GP-ENGINE"
+  site-url: "https://mathopentools.github.io/PARI-GP-ENGINE/"
+  repo-url: "https://github.com/MathOpenTools/PARI-GP-ENGINE"
   repo-actions: [source, issue]
   page-navigation: true
   favicon: assets/logo-mark.png
@@ -29,7 +29,7 @@ website:
         text: Gallery
     right:
       - icon: github
-        href: https://github.com/oeistools/PARI-GP-ENGINE
+        href: https://github.com/MathOpenTools/PARI-GP-ENGINE
         aria-label: GitHub
   page-footer:
     center: "MIT licensed. PARI/GP is GPL software by the PARI Group."

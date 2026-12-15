@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The GitHub organization is now MathOpenTools (was oeistools): links, install
+  commands and the documentation site (`mathopentools.github.io`) use the new
+  name. Old GitHub links redirect; old documentation links do not. The
+  extension still installs to `_extensions/oeistools/`, so existing documents
+  keep working.
 - The README shows five badges (version, CI, Quarto, licence,
   documentation): no badges for the release and Pages workflows or the
   technologies, which the text already explains.
@@ -255,8 +260,8 @@ First release.
   committed `pari-gp.js` matches its TypeScript source. A `v*` tag builds the
   release archives and publishes the release.
 
-[Unreleased]: https://github.com/oeistools/PARI-GP-ENGINE/compare/v0.2.2...HEAD
-[0.2.2]: https://github.com/oeistools/PARI-GP-ENGINE/releases/tag/v0.2.2
-[0.2.1]: https://github.com/oeistools/PARI-GP-ENGINE/releases/tag/v0.2.1
-[0.2.0]: https://github.com/oeistools/PARI-GP-ENGINE/releases/tag/v0.2.0
-[0.1.0]: https://github.com/oeistools/PARI-GP-ENGINE/releases/tag/v0.1.0
+[Unreleased]: https://github.com/MathOpenTools/PARI-GP-ENGINE/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/MathOpenTools/PARI-GP-ENGINE/releases/tag/v0.2.2
+[0.2.1]: https://github.com/MathOpenTools/PARI-GP-ENGINE/releases/tag/v0.2.1
+[0.2.0]: https://github.com/MathOpenTools/PARI-GP-ENGINE/releases/tag/v0.2.0
+[0.1.0]: https://github.com/MathOpenTools/PARI-GP-ENGINE/releases/tag/v0.1.0

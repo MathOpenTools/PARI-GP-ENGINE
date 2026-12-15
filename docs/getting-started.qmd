@@ -22,7 +22,7 @@ engine: pari-gp
 In the directory of your Quarto project:
 
 ```bash
-quarto add oeistools/PARI-GP-ENGINE
+quarto add MathOpenTools/PARI-GP-ENGINE
 ```
 
 This puts the extension in `_extensions/`, which you should commit.

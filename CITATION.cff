@@ -13,8 +13,8 @@ authors:
   - given-names: "Enrique"
     family-names: "Pérez Herrero"
     email: "eph.project1500@gmail.com"
-repository-code: "https://github.com/oeistools/PARI-GP-ENGINE"
-url: "https://github.com/oeistools/PARI-GP-ENGINE"
+repository-code: "https://github.com/MathOpenTools/PARI-GP-ENGINE"
+url: "https://github.com/MathOpenTools/PARI-GP-ENGINE"
 version: 0.3.0
 date-released: "2026-12-01"
 license: MIT

@@ -20,7 +20,7 @@ factor(p - 1)
 ## Install
 
 ```bash
-quarto add oeistools/PARI-GP-ENGINE
+quarto add MathOpenTools/PARI-GP-ENGINE
 ```
 
 You need [Quarto](https://quarto.org) 1.9 or newer and the `gp` executable on

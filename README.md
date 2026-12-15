@@ -5,16 +5,16 @@
        alt="PARI-GP-ENGINE: a Quarto engine for PARI/GP">
 </p>
 
-[![Version](https://img.shields.io/github/v/release/oeistools/PARI-GP-ENGINE?label=version)](https://github.com/oeistools/PARI-GP-ENGINE/releases/latest)
-[![CI](https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml/badge.svg)](https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml)
+[![Version](https://img.shields.io/github/v/release/MathOpenTools/PARI-GP-ENGINE?label=version)](https://github.com/MathOpenTools/PARI-GP-ENGINE/releases/latest)
+[![CI](https://github.com/MathOpenTools/PARI-GP-ENGINE/actions/workflows/test.yml/badge.svg)](https://github.com/MathOpenTools/PARI-GP-ENGINE/actions/workflows/test.yml)
 [![Quarto](https://img.shields.io/badge/quarto-%E2%89%A5%201.9-2596be)](https://quarto.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-Quarto-blue)](https://oeistools.github.io/PARI-GP-ENGINE/)
+[![Documentation](https://img.shields.io/badge/docs-Quarto-blue)](https://mathopentools.github.io/PARI-GP-ENGINE/)
 
 Run [PARI/GP](https://pari.math.u-bordeaux.fr/) code inside [Quarto](https://quarto.org)
 documents, and have it highlighted properly.
 
-**[Documentation →](https://oeistools.github.io/PARI-GP-ENGINE/)**
+**[Documentation →](https://mathopentools.github.io/PARI-GP-ENGINE/)**
 
 This repository provides two things that fit together but can be used apart:
 
@@ -33,7 +33,7 @@ factor(p - 1)
 | **Quarto** | 1.9 or newer |
 | **PARI/GP** | 2.13 or newer — CI tests 2.13.3, 2.15.5, 2.17.3 and 2.19.1 |
 | **Platforms** | Linux, macOS and Windows, all tested in CI (Windows since 0.3.0) |
-| **Install** | `quarto add oeistools/PARI-GP-ENGINE` |
+| **Install** | `quarto add MathOpenTools/PARI-GP-ENGINE` |
 | **Licence** | MIT — gp is run as an external program, so its GPL does not reach this code |
 
 ## Requirements
@@ -49,7 +49,7 @@ factor(p - 1)
 ## Installing
 
 ```bash
-quarto add oeistools/PARI-GP-ENGINE
+quarto add MathOpenTools/PARI-GP-ENGINE
 ```
 
 Or clone the repository and run the installer, which checks the prerequisites

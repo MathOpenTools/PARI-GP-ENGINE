@@ -79,7 +79,7 @@ jobs:
             echo '## Install'
             echo
             echo '```bash'
-            echo "quarto add oeistools/PARI-GP-ENGINE@$tag"
+            echo "quarto add MathOpenTools/PARI-GP-ENGINE@$tag"
             echo '```'
             echo
             echo 'Or download an archive below and unpack it into' \

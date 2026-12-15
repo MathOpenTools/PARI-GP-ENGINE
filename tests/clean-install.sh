@@ -15,7 +15,7 @@
 # tries to install it.
 set -uo pipefail
 
-REPO_SLUG="${REPO_SLUG:-oeistools/PARI-GP-ENGINE}"
+REPO_SLUG="${REPO_SLUG:-MathOpenTools/PARI-GP-ENGINE}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 PASS=0; FAIL=0
 
