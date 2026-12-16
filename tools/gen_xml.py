@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# (c) PARI-GP-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 """Generate pari-gp.xml, the KDE/Skylighting syntax definition."""
 
 import html

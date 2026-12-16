@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
+# REUSE 3.3: licence of the files that cannot carry a header, and of the
+# generated ones (pari-gp.js from src/, pari-gp.xml and the catalogue
+# from tools/).
+version = 1
+
+[[annotations]]
+path = [
+    "**.md",
+    "**.qmd",
+    "**.json",
+    "**.jsonc",
+    "**.png",
+    "**.pdf",
+    "CITATION.cff",
+    "VERSION",
+    "_extensions/pari-gp/pari-gp.js",
+    "_extensions/pari-gp/pari-gp.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "2026 Enrique Pérez Herrero",
+    "2026 MathOpenTools",
+]
+SPDX-License-Identifier = "MIT"

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# (c) PARI-GP-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 # Install the published extension the way a user does and render with
 # it.
 #

@@ -1,4 +1,6 @@
-# (c) PARI-GP-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 name: test
 
 on:
@@ -61,6 +63,15 @@ jobs:
             --skip '(^|/)pari-gp\.(js|xml)$' --skip '^catalog/'
           deno="$(dirname "$(readlink -f "$(command -v quarto)")")"
           "$deno"/tools/*/deno fmt --check --line-width 79 src/pari-gp.ts
+
+      - name: Set up uv
+        if: runner.os == 'Linux'
+        uses: astral-sh/setup-uv@v10.2.0
+
+      # REUSE 3.3: every file has its licence and copyright.
+      - name: Check REUSE compliance
+        if: runner.os == 'Linux'
+        run: uvx reuse lint
 
       - name: Build the engine from source
         run: make build

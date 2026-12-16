@@ -1,4 +1,6 @@
-# (c) PARI-GP-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 # PARI-GP-ENGINE — a Quarto execution engine and syntax highlighter for
 # PARI/GP
 #
@@ -77,6 +79,7 @@ lint: ## Lint Python, TypeScript, Markdown and every line's width
 	$(DENO) fmt --check --line-width 79 $(SOURCE)
 	$(PYTHON) tools/check_markdown.py *.md
 	$(PYTHON) tools/check_widths.py $(WIDTHS)
+	uvx reuse lint -q
 
 format: ## Reformat Python and TypeScript, fix mechanical Markdown rules
 	$(RUFF) format tools/

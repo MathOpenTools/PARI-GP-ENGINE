@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# (c) PARI-GP-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 # The expected markers contain literal backticks and $ (code spans, gp
 # and TeX), so they are single-quoted on purpose.
 # shellcheck disable=SC2016

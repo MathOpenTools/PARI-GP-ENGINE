@@ -1,4 +1,6 @@
-# (c) PARI-GP-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 title: PARI/GP
 author: Enrique Pérez Herrero
 version: 0.3.0

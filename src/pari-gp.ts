@@ -1,4 +1,6 @@
-// (c) PARI-GP-ENGINE 2026
+// SPDX-License-Identifier: MIT
+// Organization: MathOpenTools
+// Copyright (c) 2026 Enrique Pérez Herrero
 /*
  * pari-gp.ts — a Quarto execution engine for PARI/GP.
  *

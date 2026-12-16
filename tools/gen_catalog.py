@@ -1,4 +1,6 @@
-# (c) PARI-GP-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 """Generate the PARI/GP function catalog and a TextMate grammar.
 
 Two files for editors, from the same installed gp as ``gen_xml.py``:

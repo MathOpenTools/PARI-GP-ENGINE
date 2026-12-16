@@ -1,4 +1,6 @@
-# (c) PARI-GP-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 # Written by tools/gen_catalog.py on every `make syntax`: not formatted
 # by hand, only checked to be valid JSON.
 catalog/*.json
