@@ -1,0 +1,4 @@
+Name: Insert PARI/GP chunk
+Description: Inserts a ```{gp} code chunk (PARI-GP Quarto engine) at the cursor.
+Binding: insert_gp_chunk
+Interactive: false

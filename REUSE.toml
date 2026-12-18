@@ -18,6 +18,11 @@ path = [
     "VERSION",
     "_extensions/pari-gp/pari-gp.js",
     "_extensions/pari-gp/pari-gp.xml",
+    "tools/rstudio/parigpaddin/DESCRIPTION",
+    "tools/rstudio/parigpaddin/NAMESPACE",
+    "tools/rstudio/parigpaddin/LICENSE",
+    "tools/rstudio/parigpaddin/man/*.Rd",
+    "tools/rstudio/parigpaddin/inst/rstudio/addins.dcf",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = [

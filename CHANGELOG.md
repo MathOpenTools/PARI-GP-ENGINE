@@ -8,6 +8,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- RStudio: the R package `parigpaddin` (`tools/rstudio/parigpaddin`)
+  has a knitr engine that runs every `{gp}` chunk in one gp session, so
+  *Run* and *Run All* keep the state from chunk to chunk (before, each
+  chunk ran in a new `gp`), and *Addins → Insert PARI/GP chunk*. It also
+  works when knitr renders R Markdown. `install.sh --global` sets it up
+  when R is installed (package, R dependencies, hook in `~/.Rprofile`);
+  `install.sh --rstudio` does only that.
 - `install.sh --global` (Linux, macOS): installs the engine for every
   document, in any folder, with no `_extensions/` per project, and tests
   it with a render in an empty folder. `tools/global-engine.sh` copies the

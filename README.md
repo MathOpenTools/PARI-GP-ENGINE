@@ -57,7 +57,9 @@ curl -fsSL https://raw.githubusercontent.com/MathOpenTools/PARI-GP-ENGINE/main/i
 
 From a clone, `./install.sh --global` does the same. Then `engine: pari-gp`
 works in any `.qmd`, from the terminal, RStudio, Positron or VS Code, and
-keeps working after Quarto upgrades.
+keeps working after Quarto upgrades. If R is installed, it also sets up
+RStudio, so that *Run* and *Run All* on `{gp}` chunks work (see
+*RStudio*).
 
 **Into one project**, to carry the engine with it (for a project you
 share):
@@ -92,6 +94,52 @@ folder and run `quarto add` there; to use it in any folder with nothing
 per folder, use `install.sh --global` (it relies on Quarto internals, not
 a documented feature). Both are explained in
 [Get started](https://mathopentools.github.io/PARI-GP-ENGINE/getting-started.html).
+
+### RStudio
+
+RStudio does two different things with a `.qmd`:
+
+- **Render** (Ctrl+Shift+K) runs Quarto, so it works wherever the command
+  line does, with this engine where Quarto finds it (see *Where Quarto
+  looks for the engine*).
+- **Run** (the ▶ of a chunk, Ctrl+Enter) and **Run All** (Ctrl+Alt+R) do
+  not use Quarto: RStudio runs the chunk itself, through knitr. Without a
+  `gp` knitr engine it starts a new `gp` for every chunk, so a variable or
+  function defined in one chunk is gone in the next.
+
+The R package in `tools/rstudio/parigpaddin` fixes the second: its knitr
+engine runs every `{gp}` chunk in **one gp session**, kept open and
+started as the Quarto engine starts it (`gp -q -f`, plain output), so Run
+and Run All keep the state from chunk to chunk and show gp's errors under
+the chunk. It also adds *Addins → Insert PARI/GP chunk*, because RStudio's
+*Insert chunk* button has a fixed list of languages.
+
+`install.sh --global` sets it all up when R is installed; on its own:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MathOpenTools/PARI-GP-ENGINE/main/install.sh | bash -s -- --rstudio
+```
+
+(`./install.sh --rstudio` from a clone). It installs the package and the
+R packages it needs into your R library, and adds to `~/.Rprofile` the
+hook that registers the engine whenever knitr loads:
+
+```r
+setHook(packageEvent("knitr", "onLoad"), function(...) {
+  if (requireNamespace("parigpaddin", quietly = TRUE)) {
+    parigpaddin::register_gp_engine()
+  }
+})
+```
+
+Then restart RStudio. The session starts in the working directory at the
+first chunk and lasts as long as the R session:
+`parigpaddin::gp_restart()` (or *Session → Restart R*) gives an empty
+one; interrupting a chunk (Esc) restarts it too. The gp it runs is the
+option `parigp.path`, else `GP`, else `gp` on the `PATH`. The document's
+`pari-gp:` options (precision, stack size, prelude…) apply to *Render*
+only. To give the addin a shortcut, open *Tools → Modify Keyboard
+Shortcuts*, search for "PARI" and press the keys.
 
 ## Using it
 
