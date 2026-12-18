@@ -48,6 +48,20 @@ factor(p - 1)
 
 ## Installing
 
+**For every document, in any folder** (Linux and macOS; it checks the
+prerequisites, asks for your password once, and tests the result):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MathOpenTools/PARI-GP-ENGINE/main/install.sh | bash -s -- --global
+```
+
+From a clone, `./install.sh --global` does the same. Then `engine: pari-gp`
+works in any `.qmd`, from the terminal, RStudio, Positron or VS Code, and
+keeps working after Quarto upgrades.
+
+**Into one project**, to carry the engine with it (for a project you
+share):
+
 ```bash
 quarto add MathOpenTools/PARI-GP-ENGINE
 ```
@@ -56,7 +70,7 @@ Or clone the repository and run the installer, which checks the prerequisites
 first and tells you exactly what is missing:
 
 ```bash
-./install.sh            # Linux, macOS
+./install.sh            # Linux, macOS: into the current project
 install.cmd             # Windows (cmd or PowerShell)
 ./install.sh --check    # report only, install nothing
 ```
@@ -65,6 +79,19 @@ On Windows, `install.cmd` runs `install.ps1` whatever the PowerShell
 execution policy: a stock Windows refuses to run `.ps1` scripts ("running
 scripts is disabled on this system"), and `install.cmd` allows it for that
 one run without changing any setting. `install.cmd -Check` reports only.
+
+### Where Quarto looks for the engine
+
+Quarto has no global extensions: it finds this one only in `_extensions/`
+next to the document, or in the `_extensions/` of the Quarto project the
+document belongs to (the nearest folder above with a `_quarto.yml`). If it
+does not find it, it falls back to Jupyter and stops with "Jupyter is not
+available in this Python installation". To install once for a whole tree
+of folders, put a `_quarto.yml` (`project: type: default`) in its top
+folder and run `quarto add` there; to use it in any folder with nothing
+per folder, use `install.sh --global` (it relies on Quarto internals, not
+a documented feature). Both are explained in
+[Get started](https://mathopentools.github.io/PARI-GP-ENGINE/getting-started.html).
 
 ## Using it
 

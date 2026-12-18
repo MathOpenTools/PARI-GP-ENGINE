@@ -6,6 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `install.sh --global` (Linux, macOS): installs the engine for every
+  document, in any folder, with no `_extensions/` per project, and tests
+  it with a render in an empty folder. `tools/global-engine.sh` copies the
+  extension into Quarto's `share/extension-subtrees/` (where Quarto finds
+  its own Julia engine) and adds an apt hook that copies it back after
+  Quarto upgrades; `status` and `remove pari-gp` show and undo it. It
+  relies on Quarto internals, not a documented feature.
+- The README and *Get started* say where Quarto looks for the engine,
+  why a document it does not find falls back to Jupyter, and the three
+  ways to fix it (one folder, a project tree, the global install).
+
 ### Changed
 
 - REUSE 3.3: SPDX headers (MIT; MathOpenTools as organization, Enrique

@@ -6,17 +6,24 @@
 # that everything it needs is present.
 #
 #   ./install.sh            check the prerequisites, then install
+#   ./install.sh --global   check, then install for every document in
+#                           any folder (asks for the sudo password once)
 #   ./install.sh --check    only report what is present or missing
 #   ./install.sh --no-check install without checking first
 #
-# The extension can also be installed directly, without cloning this
-# repo:
+# Without cloning this repo:
 #
-#   quarto add MathOpenTools/PARI-GP-ENGINE
+#   quarto add MathOpenTools/PARI-GP-ENGINE  # into the current project
+#   curl -fsSL "$RAW/install.sh" | bash -s -- --global   # any folder
+#
+# where RAW is the URL below.
 set -uo pipefail
 
 REPO="MathOpenTools/PARI-GP-ENGINE"
 QUARTO_MIN="1.9.0"
+RAW="https://raw.githubusercontent.com/$REPO/main"
+# overridable for tests only (they run it under `unshare -r`)
+SUDO=${GLOBAL_ENGINE_SUDO:-sudo}
 
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
 bad()  { printf '  \033[31m✗\033[0m %s\n' "$*"; }
@@ -84,6 +91,49 @@ check_extension() {
   fi
 }
 
+# Install for every document, in any folder: the extension from
+# `quarto add`, copied into Quarto's share/extension-subtrees by
+# tools/global-engine.sh (see that script for how and why), then a
+# test render in an empty folder.
+GTMP=""
+cleanup() { if [ -n "$GTMP" ]; then rm -rf "${GTMP:?}"; fi; }
+install_global() {
+  local tmp ext here script out
+  tmp=$(mktemp -d)
+  GTMP=$tmp
+  trap cleanup EXIT
+  echo "Downloading $REPO ..."
+  (cd "$tmp" && quarto add "$REPO" --no-prompt >/dev/null 2>&1) || {
+    bad "quarto add failed"; exit 1; }
+  ext=$(dirname "$(find "$tmp/_extensions" -name pari-gp.js | head -1)")
+  [ -f "$ext/_extension.yml" ] || {
+    bad "no pari-gp engine downloaded"; exit 1; }
+  here=$(cd "$(dirname "${BASH_SOURCE[0]:-.}")" 2>/dev/null && pwd)
+  script="$here/tools/global-engine.sh"
+  if [ ! -f "$script" ]; then
+    script="$tmp/global-engine.sh"
+    curl -fsSL "$RAW/tools/global-engine.sh" -o "$script" || {
+      bad "could not download tools/global-engine.sh"; exit 1; }
+  fi
+  echo "Installing the engine for every folder (needs root) ..."
+  $SUDO bash "$script" install "$ext" || { bad "install failed"; exit 1; }
+  mkdir -p "$tmp/check"
+  # shellcheck disable=SC2016  # the backticks are a literal code fence
+  printf -- '---\nengine: pari-gp\n---\n\n```{gp}\n2^10\n```\n' \
+    >"$tmp/check/check.qmd"
+  if (cd "$tmp/check" && quarto render check.qmd --to html --quiet \
+      >/dev/null 2>&1) && out=$(grep -c '1024' "$tmp/check/check.html") &&
+     [ "$out" -gt 0 ]; then
+    echo
+    ok "installed: engine: pari-gp now works in any folder"
+    echo "  (to undo: sudo /usr/local/share/quarto-engines/global-engine.sh" \
+      "remove pari-gp)"
+  else
+    bad "installed, but a test document in an empty folder did not render"
+    exit 1
+  fi
+}
+
 echo "PARI-GP-ENGINE — checking prerequisites"
 echo
 check_quarto
@@ -100,6 +150,11 @@ if [ "$MISSING" -ne 0 ] && [ "${1:-}" != "--no-check" ]; then
   echo "Not installing: $MISSING requirement(s) missing" \
     "(use --no-check to override)."
   exit 1
+fi
+
+if [ "${1:-}" = "--global" ]; then
+  install_global
+  exit 0
 fi
 
 echo "Installing $REPO into $(pwd) ..."

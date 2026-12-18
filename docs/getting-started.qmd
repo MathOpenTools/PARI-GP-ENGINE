@@ -19,7 +19,19 @@ engine: pari-gp
 
 ## Install the extension
 
-In the directory of your Quarto project:
+**For every document, in any folder** (Linux and macOS; it checks the
+prerequisites, asks for your password once, and tests the result):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MathOpenTools/PARI-GP-ENGINE/main/install.sh | bash -s -- --global
+```
+
+From a clone, `./install.sh --global` does the same. Then `engine: pari-gp`
+works in any `.qmd`, from the terminal, RStudio, Positron or VS Code, and
+keeps working after Quarto upgrades.
+
+**Into one project**, to carry the engine with it (for a project you
+share), in the directory of your document or project:
 
 ```bash
 quarto add MathOpenTools/PARI-GP-ENGINE
@@ -38,6 +50,58 @@ the repository and run the installer:
 On Windows use `install.cmd` instead (or `install.cmd -Check`): it runs
 `install.ps1` even where PowerShell's execution policy refuses scripts,
 which is the default on Windows, without changing that setting.
+
+## Where Quarto looks for the engine
+
+Quarto has no global extensions: an extension is found only in the
+`_extensions/` folder **next to the document**, or in the `_extensions/`
+folder of the **Quarto project** the document belongs to (the nearest
+folder above it with a `_quarto.yml`). A parent folder without
+`_quarto.yml` does not count, and there is no setting or environment
+variable to add other folders.
+
+If Quarto does not find the engine, it does not say so: it falls back to
+Jupyter, and the render stops with
+
+```text
+Starting python3 kernel...
+Jupyter is not available in this Python installation.
+```
+
+even though the document says `engine: pari-gp` (or, where Jupyter is
+installed, it renders without running any cell). There are three fixes:
+
+- **One folder**: run `quarto add MathOpenTools/PARI-GP-ENGINE` in the
+  document's folder.
+- **A whole tree of folders, installed once**: make its top folder a Quarto
+  project and install the extension there. Every `.qmd` below it, in any
+  subfolder, then finds the engine:
+
+  ```bash
+  cd my-maths                      # the top folder
+  printf 'project:\n  type: default\n' > _quarto.yml
+  quarto add MathOpenTools/PARI-GP-ENGINE
+  ```
+
+  Render the documents one by one (`quarto render file.qmd`, or *Render* in
+  RStudio): `quarto render` with no file renders every document of the
+  project. Folders below that have their own `_quarto.yml` are separate
+  projects and need their own copy.
+- **Any folder, nothing per folder**: the global install,
+  `install.sh --global` (see *Install the extension* above). It copies the
+  engine into Quarto's own `share/extension-subtrees/` folder, whose
+  engines Quarto loads from anywhere (that is how its built-in Julia
+  engine is found), and on Debian and Ubuntu adds an apt hook that copies
+  it back after every Quarto upgrade (elsewhere, run
+  `sudo /usr/local/share/quarto-engines/global-engine.sh restore` after
+  upgrading). The same script, `tools/global-engine.sh`, installs any
+  other engine extension (`install`), shows what is installed
+  (`status`) and undoes it (`remove pari-gp`).
+
+  This uses Quarto internals, not a documented feature: Quarto keeps
+  extensions per project on purpose, for reproducibility. A project's own
+  `_extensions/` still takes part, so a project you share should still
+  carry its copy (`quarto add`).
 
 ## Your first document
 
