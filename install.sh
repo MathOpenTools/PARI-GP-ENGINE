@@ -85,8 +85,10 @@ check_gp() {
 }
 
 check_extension() {
-  if [ -f "_extensions/pari-gp/pari-gp.js" ] ||
-     [ -f "_extensions/oeistools/pari-gp/pari-gp.js" ]; then
+  # `quarto add` puts it in _extensions/<owner>/pari-gp; a copy by
+  # hand, in _extensions/pari-gp
+  if compgen -G "_extensions/pari-gp/pari-gp.js" >/dev/null ||
+     compgen -G "_extensions/*/pari-gp/pari-gp.js" >/dev/null; then
     ok "the pari-gp engine is installed in this project"
   else
     warn "the pari-gp engine is not installed in this project yet"

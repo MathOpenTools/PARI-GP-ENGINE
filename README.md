@@ -333,7 +333,7 @@ the file:
 format:
   html:
     syntax-definitions:
-      - _extensions/oeistools/pari-gp/pari-gp.xml
+      - _extensions/MathOpenTools/pari-gp/pari-gp.xml
 ---
 
 ```pari-gp

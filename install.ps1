@@ -116,8 +116,10 @@ function Test-PariGp {
 }
 
 function Test-Extension {
+    # `quarto add` puts it in _extensions/<owner>/pari-gp; a copy by
+    # hand, in _extensions/pari-gp
     if ((Test-Path '_extensions/pari-gp/pari-gp.js') -or
-        (Test-Path '_extensions/oeistools/pari-gp/pari-gp.js')) {
+        (Test-Path '_extensions/*/pari-gp/pari-gp.js')) {
         Write-Ok 'the pari-gp engine is installed in this project'
     } else {
         Write-Warn 'the pari-gp engine is not installed in this project yet'

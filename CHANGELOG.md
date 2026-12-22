@@ -32,11 +32,12 @@ All notable changes to this project are documented here. The format follows
   Pérez Herrero as copyright holder) in every file that takes comments,
   `REUSE.toml` for the rest and the licence text in `LICENSES/`;
   `make lint` and CI run `reuse lint`.
-- The GitHub organization is now MathOpenTools (was oeistools): links, install
+- The GitHub organization is now MathOpenTools: links, install
   commands and the documentation site (`mathopentools.github.io`) use the new
-  name. Old GitHub links redirect; old documentation links do not. The
-  extension still installs to `_extensions/oeistools/`, so existing documents
-  keep working.
+  name. Old GitHub links redirect; old documentation links do not.
+  `quarto add` now installs the extension in `_extensions/MathOpenTools/`:
+  after adding it again, remove the old folder and change the path in any
+  `syntax-definitions` that names it.
 - The README shows five badges (version, CI, Quarto, licence,
   documentation): no badges for the release and Pages workflows or the
   technologies, which the text already explains.
@@ -44,6 +45,13 @@ All notable changes to this project are documented here. The format follows
   docstrings; `make lint` and CI check it (`tools/check_widths.py`), and the
   TypeScript is in `deno fmt` format at that width. Nothing changes for
   users: the generated syntax definition and catalog are identical.
+
+### Fixed
+
+- `install.sh` and `install.ps1` find the extension in the project whatever
+  the name of the owner's folder in `_extensions/`.
+- The `syntax-definitions` example in the README and the site uses the path
+  where `quarto add` puts the extension now.
 
 ## [0.3.0] - 2026-12-01
 
