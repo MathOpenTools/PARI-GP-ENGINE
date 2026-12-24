@@ -16,6 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
+        # Forgejo has no macOS runner: only GitHub runs those jobs.
+        exclude: >-
+          ${{ fromJSON(github.server_url == 'https://github.com' && '[]'
+          || '[{"os": "macos-latest"}]') }}
 
     steps:
       - uses: actions/checkout@v5
@@ -98,7 +102,12 @@ jobs:
   # PARI/GP. The committed engine is used as it is (no Deno build); the
   # suite runs in the runner's Git Bash, which has grep, seq and paste.
   windows:
-    runs-on: windows-latest
+    # Forgejo has no Windows runner: its Linux one takes the job and
+    # skips it, because a job no runner takes would wait for ever.
+    if: github.server_url == 'https://github.com'
+    runs-on: >-
+      ${{ github.server_url == 'https://github.com'
+      && 'windows-latest' || 'ubuntu-latest' }}
 
     steps:
       - uses: actions/checkout@v5

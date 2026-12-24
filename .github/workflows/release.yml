@@ -111,6 +111,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
+        # Forgejo has no macOS runner: only GitHub runs those jobs.
+        exclude: >-
+          ${{ fromJSON(github.server_url == 'https://github.com' && '[]'
+          || '[{"os": "macos-latest"}]') }}
 
     steps:
       - uses: actions/checkout@v5
